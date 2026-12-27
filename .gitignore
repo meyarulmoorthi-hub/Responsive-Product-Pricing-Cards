@@ -1,0 +1,28 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+
+# Local environment / secrets (safety net)
+.env
+.env.*
+*.pem
+*.key
+
+# Node / package artifacts (if added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*

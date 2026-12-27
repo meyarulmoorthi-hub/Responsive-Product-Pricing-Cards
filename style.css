@@ -1,0 +1,801 @@
+/* ==========================================================================
+   Design Tokens (CSS Custom Properties)
+   Changing a value here updates every element that references it.
+   ========================================================================== */
+:root {
+  /* Palette — neutral surfaces & text */
+  --color-bg: #f8fafc;
+  --color-bg-accent: #eef2ff;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-text-soft: #64748b;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Brand & accent colors */
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #eef2ff;
+  --color-primary-ring: rgba(79, 70, 229, 0.28);
+
+  /* Business "Best Value" accent (distinct teal/emerald hue) */
+  --color-best: #0f766e;
+  --color-best-bg: #0d9488;
+  --color-best-soft: #f0fdfa;
+
+  /* Status colors */
+  --color-success: #047857;
+  --color-success-bg: #d1fae5;
+  --color-check-bg: #e0e7ff;
+  --color-cross-bg: #f1f5f9;
+
+  /* Spacing scale (rem keeps sizing responsive to user font preferences) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  /* Radii & shadows */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.06),
+    0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-card-pro: 0 12px 32px -8px rgba(79, 70, 229, 0.18),
+    0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 22px 44px -12px rgba(15, 23, 42, 0.16),
+    0 8px 18px -6px rgba(79, 70, 229, 0.12);
+  --shadow-card-business-hover: 0 22px 44px -12px rgba(15, 23, 42, 0.16),
+    0 8px 18px -6px rgba(13, 148, 136, 0.18);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  /* Subtle top glow gives a modern SaaS backdrop without heavy imagery */
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, rgba(79, 70, 229, 0.09), transparent 70%),
+    radial-gradient(40rem 24rem at 90% 10%, rgba(13, 148, 136, 0.06), transparent 70%);
+  /* clip prevents horizontal scroll from hover scales without breaking sticky elements */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+hr {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* Visually hidden helper for screen-reader live announcements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Page Container & Header (Mobile-first)
+   ========================================================================== */
+.pricing-section {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-4) var(--space-12);
+}
+
+.pricing-header {
+  max-width: 40rem;
+  margin: 0 auto var(--space-10);
+  text-align: center;
+}
+
+/* clamp() fluidly scales the heading from mobile (320px) to desktop (1440px) */
+.pricing-title {
+  font-size: clamp(1.875rem, 4.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+}
+
+.pricing-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-8);
+}
+
+/* ==========================================================================
+   Accessible Billing Toggle Switch
+   ========================================================================== */
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  max-width: 100%;
+}
+
+.billing-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.billing-label.is-active {
+  color: var(--color-text);
+}
+
+.save-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.billing-label.is-active .save-tag {
+  background-color: var(--color-success);
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+/* The actual focusable <button role="switch"> */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 3.125rem;
+  height: 1.75rem;
+  padding: 0.1875rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-strong);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.switch:hover {
+  background-color: #94a3b8;
+}
+
+.switch[aria-checked="true"] {
+  background-color: var(--color-primary);
+}
+
+.switch[aria-checked="true"]:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Visible keyboard focus ring only when navigating with keyboard (:focus-visible) */
+.switch:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.switch__thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
+  transform: translateX(0);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.switch[aria-checked="true"] .switch__thumb {
+  /* Move thumb across track: 3.125rem track - 2*(0.1875 padding + 1px border) - 1.25 thumb */
+  transform: translateX(1.375rem);
+}
+
+/* ==========================================================================
+   Pricing Grid (Mobile-first: 1 col with Pro first)
+   ========================================================================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* Extra row gap leaves breathing room so top ribbons never touch the card above */
+  gap: var(--space-8) var(--space-6);
+  align-items: stretch;
+  padding-top: var(--space-4);
+}
+
+/* ==========================================================================
+   Pricing Card Base
+   ========================================================================== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* overflow: visible ensures floating top ribbons are never clipped */
+  overflow: visible;
+  padding: var(--space-8) var(--space-5) var(--space-6);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  /* Only animate composited/paint-friendly properties for smooth 60fps hover */
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+/* Mobile-first reordering puts the recommended Pro plan at the top */
+.card--pro {
+  order: -1;
+  border-color: var(--color-primary);
+  background-image: linear-gradient(180deg, rgba(238, 242, 255, 0.85) 0%, #ffffff 34%);
+  box-shadow: var(--shadow-card-pro);
+}
+
+.card--business {
+  border-color: rgba(13, 148, 136, 0.35);
+}
+
+/* Hover lift: translateY + subtle scale + deeper shadow + accent border */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-card-hover);
+  z-index: 2;
+}
+
+.card--business:hover {
+  border-color: var(--color-best-bg);
+  box-shadow: var(--shadow-card-business-hover);
+}
+
+/* Subtle focus-within polish when a keyboard user tabs to a card's button */
+.card:focus-within {
+  border-color: var(--color-primary);
+}
+
+.card--business:focus-within {
+  border-color: var(--color-best-bg);
+}
+
+/* ==========================================================================
+   Floating Top Ribbons
+   Centered on the top border so they never cover text or clip at 320px.
+   ========================================================================== */
+.ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.ribbon--popular {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.ribbon--best-value {
+  background-color: var(--color-best);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Card Header, Price & Billing Note
+   ========================================================================== */
+.card__header {
+  margin-bottom: var(--space-5);
+}
+
+.card__plan {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.card__desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  /* 2 lines * 1.5 line-height keeps prices & dividers aligned across columns */
+  min-height: 3em;
+}
+
+.card__pricing {
+  margin-bottom: var(--space-5);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin-bottom: var(--space-2);
+}
+
+.price__currency {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+/* tabular-nums keeps digit widths equal so prices don't shift left/right on toggle */
+.price__amount {
+  display: inline-block;
+  font-size: clamp(2.125rem, 6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  will-change: transform, opacity;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.price__unit {
+  margin-left: 0.2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.billing-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  /* Reserves steady height across both billing modes to prevent vertical jump */
+  min-height: 1.625rem;
+}
+
+.billing-note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.savings-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
+}
+
+/* Highlighted green pill when yearly billing is active */
+.savings-pill.is-saving {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+/* Exit/swap animation states toggled by script.js */
+.is-changing {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.is-entering {
+  animation: priceEnter 260ms var(--ease-out) both;
+}
+
+@keyframes priceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card__divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--color-border);
+  margin-bottom: var(--space-5);
+}
+
+/* ==========================================================================
+   Feature List
+   ========================================================================== */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+  /* flex: 1 pushes every card's CTA button down to the exact same bottom line */
+  flex: 1;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.feature--included {
+  color: var(--color-text);
+}
+
+.feature--excluded {
+  color: var(--color-text-soft);
+}
+
+.feature--excluded span {
+  text-decoration: line-through;
+  text-decoration-color: rgba(148, 163, 184, 0.7);
+}
+
+.feature__icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.0625rem;
+}
+
+.feature--included .feature__icon {
+  color: var(--color-primary);
+}
+
+.feature--included .icon-bg {
+  fill: var(--color-check-bg);
+}
+
+.card--business .feature--included .feature__icon {
+  color: var(--color-best);
+}
+
+.card--business .feature--included .icon-bg {
+  fill: #ccfbf1;
+}
+
+.feature--excluded .feature__icon {
+  color: var(--color-text-soft);
+}
+
+.feature--excluded .icon-bg {
+  fill: var(--color-cross-bg);
+}
+
+/* ==========================================================================
+   CTA Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.75rem var(--space-4);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Primary (Pro) */
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36);
+}
+
+/* Secondary (Starter) */
+.btn--secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-hover);
+}
+
+/* Dark / Teal hover (Business) */
+.btn--dark {
+  background-color: var(--color-text);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.btn--dark:hover {
+  background-color: var(--color-best);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+}
+
+.btn--dark:focus-visible {
+  outline-color: var(--color-best);
+}
+
+/* ==========================================================================
+   Footnote & Interactive Selection Toast
+   ========================================================================== */
+.pricing-footnote {
+  margin-top: var(--space-10);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-text);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  animation: toastIn 220ms var(--ease-out) both;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.toast__close:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.toast__close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes toastInDesktop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-first min-width queries)
+   ========================================================================== */
+
+/* Tablet (640px+): 2 columns with featured Pro card spanning the top row */
+@media (min-width: 640px) {
+  .pricing-section {
+    padding: var(--space-12) var(--space-6) var(--space-16);
+  }
+
+  .card {
+    padding: var(--space-8) var(--space-6) var(--space-6);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card--pro {
+    order: -1;
+    grid-column: 1 / -1;
+  }
+
+  .toast {
+    left: auto;
+    right: var(--space-6);
+    transform: none;
+    animation-name: toastInDesktop;
+  }
+}
+
+/* Desktop (1024px+): 3 balanced columns in Starter | Pro | Business order */
+@media (min-width: 1024px) {
+  .pricing-section {
+    padding: var(--space-10) var(--space-8) var(--space-16);
+  }
+
+  .pricing-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .pricing-subtitle {
+    margin-bottom: var(--space-6);
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* Restore natural HTML order on desktop */
+  .card--pro {
+    order: 0;
+    grid-column: auto;
+  }
+
+  .card {
+    padding: var(--space-8) var(--space-8) var(--space-6);
+  }
+
+  .pricing-footnote {
+    margin-top: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Accessibility: Respect User Motion Preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .btn:active,
+  .billing-label.is-active .save-tag {
+    transform: none;
+  }
+}

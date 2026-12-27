@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Plans — Simple, Transparent SaaS Pricing</title>
+  <meta
+    name="description"
+    content="Choose a plan that scales with your team. Switch between monthly and yearly billing and save 20%."
+  />
+  <link rel="stylesheet" href="style.css" />
+  <!-- defer ensures the HTML is parsed before script.js queries the DOM -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="pricing-section" aria-labelledby="pricing-heading">
+    <!-- Section header -->
+    <header class="pricing-header">
+      <h1 id="pricing-heading" class="pricing-title">
+        Simple, transparent pricing
+      </h1>
+      <p class="pricing-subtitle">
+        Start small and scale effortlessly. Every plan includes automatic backups,
+        99.9% uptime, and instant upgrades whenever you need them.
+      </p>
+
+      <!-- Accessible Monthly / Yearly switch (one keyboard Tab stop) -->
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <span
+          class="billing-label is-active"
+          data-billing-label="monthly"
+          aria-hidden="true"
+        >
+          Monthly
+        </span>
+
+        <button
+          type="button"
+          id="billing-switch"
+          class="switch"
+          role="switch"
+          aria-checked="false"
+          aria-label="Yearly billing"
+          aria-describedby="billing-save-tag"
+        >
+          <span class="switch__thumb" aria-hidden="true"></span>
+        </button>
+
+        <span
+          class="billing-label"
+          data-billing-label="yearly"
+          aria-hidden="true"
+        >
+          Yearly
+          <span id="billing-save-tag" class="save-tag">Save 20%</span>
+        </span>
+      </div>
+
+      <!-- Screen-reader live announcement when billing mode changes -->
+      <p id="billing-status" class="sr-only" aria-live="polite"></p>
+    </header>
+
+    <!--
+      Pricing grid:
+      - Mobile (< 640px): 1 column, Pro displayed first via CSS order
+      - Tablet (640px–1023px): 2 columns, Pro spans top row
+      - Desktop (>= 1024px): 3 equal columns in Starter, Pro, Business order
+    -->
+    <section class="pricing-grid" aria-label="Pricing plans">
+      <!-- ==================== STARTER ==================== -->
+      <article class="card card--starter" data-plan-name="Starter">
+        <div class="card__header">
+          <h2 class="card__plan">Starter</h2>
+          <p class="card__desc">For solo builders and small projects.</p>
+        </div>
+
+        <!-- All plan numbers & billing text live in data-* attributes, not JS -->
+        <div class="card__pricing">
+          <div class="price-row">
+            <span class="price__currency" aria-hidden="true">₹</span>
+            <span
+              class="price__amount"
+              data-price
+              data-monthly="499"
+              data-yearly="399"
+            >499</span>
+            <span class="price__unit">/month</span>
+          </div>
+
+          <div class="billing-meta">
+            <p
+              class="billing-note"
+              data-billing-note
+              data-monthly-note="Billed monthly"
+              data-yearly-note="Billed ₹4,788/year"
+            >
+              Billed monthly
+            </p>
+            <span
+              class="savings-pill"
+              data-savings
+              data-monthly-savings="Cancel anytime"
+              data-yearly-savings="Save ₹1,200"
+            >
+              Cancel anytime
+            </span>
+          </div>
+        </div>
+
+        <hr class="card__divider" />
+
+        <ul class="features" aria-label="Starter plan features">
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Up to 3 active projects</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>10 GB cloud storage</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Basic analytics dashboard</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Email support (48-hour SLA)</span>
+          </li>
+          <li class="feature feature--excluded">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M7 7L13 13M13 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Custom domain &amp; SSL</span>
+          </li>
+          <li class="feature feature--excluded">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M7 7L13 13M13 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Team collaboration &amp; roles</span>
+          </li>
+        </ul>
+
+        <button type="button" class="btn btn--secondary" data-select-plan>
+          Get started with Starter
+        </button>
+      </article>
+
+      <!-- ==================== PRO (Featured) ==================== -->
+      <article class="card card--pro" data-plan-name="Pro">
+        <!-- Positioned on the top border without clipping or overlapping text -->
+        <span class="ribbon ribbon--popular">Popular</span>
+
+        <div class="card__header">
+          <h2 class="card__plan">Pro</h2>
+          <p class="card__desc">For growing teams shipping faster.</p>
+        </div>
+
+        <div class="card__pricing">
+          <div class="price-row">
+            <span class="price__currency" aria-hidden="true">₹</span>
+            <span
+              class="price__amount"
+              data-price
+              data-monthly="999"
+              data-yearly="799"
+            >999</span>
+            <span class="price__unit">/month</span>
+          </div>
+
+          <div class="billing-meta">
+            <p
+              class="billing-note"
+              data-billing-note
+              data-monthly-note="Billed monthly"
+              data-yearly-note="Billed ₹9,588/year"
+            >
+              Billed monthly
+            </p>
+            <span
+              class="savings-pill"
+              data-savings
+              data-monthly-savings="Cancel anytime"
+              data-yearly-savings="Save ₹2,400"
+            >
+              Cancel anytime
+            </span>
+          </div>
+        </div>
+
+        <hr class="card__divider" />
+
+        <ul class="features" aria-label="Pro plan features">
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Unlimited active projects</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>100 GB cloud storage</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Advanced analytics &amp; exports</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Priority email &amp; chat support</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Custom domain &amp; SSL</span>
+          </li>
+          <li class="feature feature--excluded">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M7 7L13 13M13 7L7 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>Dedicated account manager</span>
+          </li>
+        </ul>
+
+        <button type="button" class="btn btn--primary" data-select-plan>
+          Start free 14-day trial
+        </button>
+      </article>
+
+      <!-- ==================== BUSINESS ==================== -->
+      <article class="card card--business" data-plan-name="Business">
+        <span class="ribbon ribbon--best-value">Best Value</span>
+
+        <div class="card__header">
+          <h2 class="card__plan">Business</h2>
+          <p class="card__desc">For scaling organizations with custom needs.</p>
+        </div>
+
+        <div class="card__pricing">
+          <div class="price-row">
+            <span class="price__currency" aria-hidden="true">₹</span>
+            <span
+              class="price__amount"
+              data-price
+              data-monthly="2499"
+              data-yearly="1999"
+            >2,499</span>
+            <span class="price__unit">/month</span>
+          </div>
+
+          <div class="billing-meta">
+            <p
+              class="billing-note"
+              data-billing-note
+              data-monthly-note="Billed monthly"
+              data-yearly-note="Billed ₹23,988/year"
+            >
+              Billed monthly
+            </p>
+            <span
+              class="savings-pill"
+              data-savings
+              data-monthly-savings="Cancel anytime"
+              data-yearly-savings="Save ₹6,000"
+            >
+              Cancel anytime
+            </span>
+          </div>
+        </div>
+
+        <hr class="card__divider" />
+
+        <ul class="features" aria-label="Business plan features">
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Unlimited active projects</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>1 TB cloud storage</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Custom reports &amp; audit logs</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>24/7 phone &amp; Slack support</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Custom domain, SSL &amp; SSO</span>
+          </li>
+          <li class="feature feature--included">
+            <svg class="feature__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="9" class="icon-bg" />
+              <path d="M6.25 10.25L8.75 12.75L13.75 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Dedicated account manager</span>
+          </li>
+        </ul>
+
+        <button type="button" class="btn btn--dark" data-select-plan>
+          Get Business
+        </button>
+      </article>
+    </section>
+
+    <p class="pricing-footnote">
+      Prices shown in INR (₹) per month. Change plans or cancel anytime with no hidden fees.
+    </p>
+  </main>
+
+  <!-- Subtle toast feedback when a plan CTA button is clicked -->
+  <div
+    id="plan-toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    <span class="toast__text"></span>
+    <button type="button" class="toast__close" aria-label="Dismiss notification">
+      &times;
+    </button>
+  </div>
+</body>
+</html>
